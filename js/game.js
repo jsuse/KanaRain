@@ -153,6 +153,10 @@ export class Game {
             exactMatch.markedForDeletion = true;
             this.inputBuffer = '';
             this.increaseScore();
+
+            // Play audio
+            const audio = new Audio(`src/Hiragana-voice/${exactMatch.char}.mp3`);
+            audio.play().catch(e => console.error("Error playing audio:", e));
         }
 
         this.inputPreviewEl.innerText = this.inputBuffer;
