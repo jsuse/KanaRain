@@ -181,6 +181,14 @@ canvas {
     flex: 3;
 }
 
+.key.esc-key {
+    background-color: #f44336;
+    /* Red color for visual distinction */
+    max-width: 60px;
+    flex: 1;
+    font-size: 14px;
+}
+
 @media (max-width: 800px) {
     body {
         flex-direction: column;

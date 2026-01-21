@@ -40,6 +40,21 @@ export class VirtualKeyboard {
             this.handleInput('Space');
         });
 
+        // Create ESC key
+        const escBtn = document.createElement('button');
+        escBtn.className = 'key esc-key';
+        escBtn.textContent = 'ESC';
+        escBtn.dataset.key = 'Escape';
+
+        const escAction = (e) => {
+            e.preventDefault();
+            this.handleInput('Escape');
+        };
+
+        escBtn.addEventListener('mousedown', escAction);
+        escBtn.addEventListener('touchstart', escAction);
+
+        spaceRow.appendChild(escBtn);
         spaceRow.appendChild(spaceBtn);
         this.container.appendChild(spaceRow);
     }
@@ -75,6 +90,8 @@ export class VirtualKeyboard {
     handleInput(key) {
         if (key === 'Space') {
             this.game.resetInput();
+        } else if (key === 'Escape') {
+            this.game.togglePause();
         } else {
             this.game.processInput(key);
         }
