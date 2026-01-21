@@ -68,6 +68,29 @@ cd kanarain
 
 
 
+## ☁️ 部署 (Deployment)
+
+本项目支持一键部署至 Cloudflare Pages。
+
+### 方式 A: Cloudflare Dashboard (推荐)
+
+1. 登录 Cloudflare Dashboard，进入 **Workers & Pages**。
+2. 点击 **Create Application** -> **Pages** -> **Connect to Git**。
+3. 选择本项目仓库。
+4. **Build settings**:
+    * **Framework preset**: None
+    * **Build command**: (留空)
+    * **Build output directory**: `.` (或者留空，如果是根目录)
+5. 点击 **Save and Deploy**。
+
+### 方式 B: Wrangler CLI
+
+如果你本地已安装 `wrangler`：
+
+```bash
+npx wrangler pages deploy . --project-name kanarain
+```
+
 ## 🤖 AI 协作协议 (Agent Protocol)
 
 本项目是一个 **AI 辅助开发实验**。为了保证代码的一致性和可维护性，所有 AI 协作者（如 OpenCode, Cursor, Windsurf）必须严格遵守根目录下的 **`Agents.md`** 规范。
