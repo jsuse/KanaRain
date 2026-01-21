@@ -15,6 +15,12 @@ export class InputHandler {
                 return;
             }
 
+            // Handle ESC for pause
+            if (e.code === 'Escape') {
+                this.game.togglePause();
+                return;
+            }
+
             // Only handle letters
             if (e.key.length === 1 && e.key.match(/[a-z]/i)) {
                 this.handleKey(e.key.toLowerCase());

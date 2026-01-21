@@ -23,12 +23,16 @@ export class Game {
 
         this.score = 0;
         this.lives = 5;
+
         this.isGameOver = false;
+        this.isPaused = false;
 
         this.scoreEl = document.getElementById('score');
         this.livesEl = document.getElementById('lives');
         this.gameOverScreen = document.getElementById('game-over-screen');
         this.finalScoreEl = document.getElementById('final-score');
+        this.pauseScreen = document.getElementById('pause-screen');
+        this.inputPreviewEl = document.getElementById('input-preview');
 
         // Bind restart
         document.getElementById('restart-btn').addEventListener('click', () => {
@@ -54,7 +58,11 @@ export class Game {
         const dt = (timeStamp - this.lastTime) / 1000;
         this.lastTime = timeStamp;
 
-        this.update(dt);
+        this.lastTime = timeStamp;
+
+        if (!this.isPaused) {
+            this.update(dt);
+        }
         this.draw();
 
         requestAnimationFrame(this.loop);
@@ -112,6 +120,7 @@ export class Game {
      * @param {string} key
      */
     processInput(key) {
+        if (this.isPaused) return;
         const nextBuffer = this.inputBuffer + key;
 
         // Find kanas that match the new buffer prefix
@@ -145,6 +154,8 @@ export class Game {
             this.inputBuffer = '';
             this.increaseScore();
         }
+
+        this.inputPreviewEl.innerText = this.inputBuffer;
     }
 
     /**
@@ -152,6 +163,7 @@ export class Game {
      */
     resetInput() {
         this.inputBuffer = '';
+        this.inputPreviewEl.innerText = this.inputBuffer;
     }
 
     increaseScore() {
@@ -174,5 +186,17 @@ export class Game {
         this.isGameOver = true;
         this.gameOverScreen.style.display = 'block';
         this.finalScoreEl.innerText = this.score;
+    }
+
+    togglePause() {
+        if (this.isGameOver) return;
+        this.isPaused = !this.isPaused;
+        if (this.isPaused) {
+            this.pauseScreen.style.display = 'block';
+        } else {
+            this.pauseScreen.style.display = 'none';
+            // Reset lastTime to prevent big dt jump
+            this.lastTime = performance.now();
+        }
     }
 }

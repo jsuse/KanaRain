@@ -84,3 +84,47 @@ canvas {
 #restart-btn:hover {
     background-color: #1976D2;
 }
+
+#pause-screen {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 40px;
+    border: 2px solid #fff;
+    border-radius: 8px;
+    min-width: 300px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+    z-index: 100;
+}
+
+#pause-screen h1 {
+    color: #FFC107;
+    margin-top: 0;
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+#pause-screen p {
+    font-size: 24px;
+    color: #fff;
+}
+
+#input-preview {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 32px;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 10px 20px;
+    border-radius: 8px;
+    min-width: 100px;
+    text-align: center;
+    border: 1px solid #555;
+    text-shadow: 1px 1px 2px black;
+}
