@@ -147,6 +147,13 @@ export class Game {
         }
     }
 
+    /**
+     * Resets input buffer (Spacebar behavior)
+     */
+    resetInput() {
+        this.inputBuffer = '';
+    }
+
     increaseScore() {
         this.score += 10;
         this.scoreEl.innerText = `Score: ${this.score}`;

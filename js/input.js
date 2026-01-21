@@ -9,6 +9,12 @@ export class InputHandler {
         this.game = game;
 
         window.addEventListener('keydown', (e) => {
+            // Handle Spacebar for re-entry
+            if (e.code === 'Space') {
+                this.game.resetInput();
+                return;
+            }
+
             // Only handle letters
             if (e.key.length === 1 && e.key.match(/[a-z]/i)) {
                 this.handleKey(e.key.toLowerCase());
